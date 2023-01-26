@@ -1,4 +1,4 @@
-# Camera Code
+# camera.h synopsis
 As per usual with C & C++ projects, the camera.h has declarations for functions and macros. camera.c has the actual code
 
 **Most info can be found on the v4l2 docs**
@@ -7,8 +7,6 @@ As per usual with C & C++ projects, the camera.h has declarations for functions 
 
 For extra device options and formats libv4l is used. A copy is included in the
 repo.
-
-camera.h synopsis
 
 ```c
 struct buffer{
