@@ -15,7 +15,7 @@ are plugged in, video1 is NOT used for input.)
 *If the device is NOT /dev/video0 then go into the code and change it under the variable* `*dev_name`.
 
 ### Opening the camera
-The function ```C
+The function ```c
              init_cam(char *dev_name)
              ``` returns an int, this int is the file descripter (fd) and is used by the program to keep track of the device
 as a file. 
