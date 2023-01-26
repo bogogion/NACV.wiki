@@ -5,31 +5,61 @@ As per usual with C & C++ projects, the camera.h has declarations for functions 
 
 [v4l2 docs](https://www.kernel.org/doc/html/v4.9/media/uapi/v4l/v4l2.html)
 
-## Finding the device and initializing the camera.
-In order to open and use the camera you must find it's device name
+For extra device options and formats libv4l is used. A copy is included in the
+repo.
 
-Run `ls /dev/` then look for a `/dev/video0`. This is your device, this is the name used by default and is the built-in name for the code. If you have
-two cameras plugged in then the camera you will use will either be video0 or video2. (This naming scheme is used exponentially for however many cameras
-are plugged in, video1 is NOT used for input.)
+camera.h synopsis
 
-*If the device is NOT /dev/video0 then go into the code and change it under the variable* `*dev_name`.
-
-### Opening the camera
-The function 
 ```c
-init_cam(char *dev_name)
-``` 
-returns an int, this int is the file descripter (fd) and is used by the program to keep track of the device
-as a file. 
+struct buffer{
+    void   *start;
+    size_t length;
+};
+```
+This is a buffer used to store data from the stream.
+(`*buffers` is used to create an array of buffers in C)
 
-To actually open the camera: `v4l2_open(dev_name, O_RDWR | O_NONBLOCK, 0);` 
+```c
+void xioctl(int fd, int request, void *arg)
+```
+Use this function instead of ioctl for all device calls when using libv4l.
 
-**This is already taken care of for you in the `init_cam()` only change if needed!**
+**NOTE: ALWAYS use xioctl as it also has error handling**
 
-## Set camera settings
-The function `set_cam_settings()` sets cam settings. The settings should already be tuned to the camera and it's capabilities. However, the parameters of 
-the function allow you to change width, height, and pixelformat. Look at camera.h.
+```c
+void init_mmap(struct buffer *buffers)
+```
+Creates the mmap and maps it to the buffers provided. 
 
-*For more info on formats:* [v4l2](https://www.kernel.org/doc/html/v4.9/media/uapi/v4l/pixfmt.html)
+```c
+void set_cam_settings(int width, int height, int pformt)
+```
+This function is called internally in `init_cam`. Please do not call this function
+unless needed.
+* `width`   = camera width
+* `height`  = camera height
+* `pformat` = Is the pixel format. See v4l2 documentations for all avaiable. Current
+default is `V4L2_PIX_FMT_RGB24`
 
-The settings are set with the ioctl call `VIDIOC_S_FMT`. In code: `xioctl(fd,VIDIOC_S_FMT,&fmt)` (&fmt is format struct)
+```c
+int init_cam(char *dev_name)
+```
+Opens and sets the camera format (uses `set_cam_settings`)
+* `*dev_name` = device name. Should be `/dev/video0` and is set that by
+default in the code. If that doesn't work do `ls /dev/ | grep 'video'` and try
+one of the results.
+* Returns `int fd` which is your file descriptor. Don't lose this!!
+```c
+void start_stream(int fd)
+```
+Starts the stream. In order for this function to work make sure the camera is
+initialized and the memory map has been initialized.
+* `fd` = file descriptor used for ioctl calls. Returned by `init_cam`
+
+```c
+void close_cam(int fd, struct buffer *buffers)
+```
+This function not only disables the stream but also deallocates the buffers and
+closes camera. Use this function LAST.
+* `fd`       = File descriptor
+* `*buffers` = Your memory map buffers
