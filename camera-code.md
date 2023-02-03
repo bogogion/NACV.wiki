@@ -25,9 +25,9 @@ Use this function instead of ioctl for all device calls when using libv4l.
 **NOTE: ALWAYS use xioctl as it also has error handling**
 
 ```c
-void init_mmap(struct buffer *buffers)
+void init_mmap()
 ```
-Creates the mmap and maps it to the buffers provided. 
+Creates the memorymap. A memorymap maps the file (`/dev/video0`) into memory for quick i/o.
 
 ```c
 void set_cam_settings(int width, int height, int pformt)
@@ -40,12 +40,14 @@ unless needed.
 default is `V4L2_PIX_FMT_RGB24`
 
 ```c
-int init_cam(char *dev_name)
+int init_cam(char *dev_name, int width, int height)
 ```
 Opens and sets the camera format (uses `set_cam_settings`)
 * `*dev_name` = device name. Should be `/dev/video0` and is set that by
 default in the code. If that doesn't work do `ls /dev/ | grep 'video'` and try
 one of the results.
+* `width` = width of camera (in px)
+* `height` = height of camera (in px)
 * Returns `int fd` which is your file descriptor. Don't lose this!!
 ```c
 void start_stream(int fd)
@@ -55,9 +57,19 @@ initialized and the memory map has been initialized.
 * `fd` = file descriptor used for ioctl calls. Returned by `init_cam`
 
 ```c
-void close_cam(int fd, struct buffer *buffers)
+void close_cam(int fd)
 ```
 This function not only disables the stream but also deallocates the buffers and
-closes camera. Use this function LAST.
+closes camera. Use this function LAST. **ALSO MAKE SURE THIS FUNCTION IS RUN SINCE IT UNMAPS THE BUFFERS** 
+
+*There is a warning when the camera is properly closing*
+
 * `fd`       = File descriptor
-* `*buffers` = Your memory map buffers
+
+```c
+int init_everything(int width, int height, char *dev_name)
+```
+Initializes everything in order, including settings, opening the camera, and memory-mapping.
+* `width` = camera width
+* `height` = camera height
+* `dev_name` = device name
