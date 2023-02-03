@@ -1,7 +1,39 @@
 # FRC 3824 2023 Computer Vision module
 This code was written in C with video4l2, apriltag, and libv4l. This wiki documents the entirety of the project.
 
-## Table of contents
+## Other Pages
 [Install Guide](https://github.com/bogogion/frc-2023-cv/wiki/install)
 
 [camera.h quick synopsis](https://github.com/bogogion/frc-2023-cv/wiki/camera-code) 
+
+## General Info
+Project made with 
+
+[AprilTag](https://github.com/AprilRobotics/apriltag)
+
+And libv4l2 
+
+Quick overview
+
+* Camera Code
+    * Ran on Raspberry Pi
+    * Camera handled in camera.c 
+    * Written in C using v4l2
+    * Captures data and directly inputs it into AprilTag
+* Processing
+    * 3 methods
+    * Used to replace the processing done by AprilTag for pnms
+    * Simple rgb24 to greyscale converter
+    * Stride generation
+    * `image_u8` creation (for detector)
+* Math
+    * Handles distance calculations
+    * Handles autonomous scoring
+* Main
+    * Mainloop
+    * Handles detections returned from camera.c
+* Robot Code
+    * Ran on RoboRIO
+    * Written in Java using WPIlib
+    * Moves the robot based of calculations given by the PI
+
