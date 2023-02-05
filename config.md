@@ -104,7 +104,7 @@ Example for Camera settings
 0x009a0901: 1;
 ```
 
-**Important note, ids between systems will be the same. Brightness id is the same between all cameras. The real only difference between camera will be in Camera controls.**
+**Important note, ids between systems will be the same. Brightness id is the same between all cameras. The only differences between cameras will be in Camera controls.**
 
 ## Large example
 ```
