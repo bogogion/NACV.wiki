@@ -2,9 +2,11 @@
 This code was written in C with video4l2, apriltag, and libv4l. This wiki documents the entirety of the project.
 
 ## Other Pages
-[Install Guide](https://github.com/bogogion/frc-2023-cv/wiki/install)
-
-[camera.h quick synopsis](https://github.com/bogogion/frc-2023-cv/wiki/camera-code) 
+* Important Guides
+    * [Install Guide](https://github.com/bogogion/frc-2023-cv/wiki/install)
+    * [Config Guide](https://github.com/bogogion/frc-2023-cv/wiki/config)
+* Code Overview
+    * [camera.h quick synopsis](https://github.com/bogogion/frc-2023-cv/wiki/camera-code) 
 
 ## General Info
 Project made with 
