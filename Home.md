@@ -11,7 +11,7 @@ Project made with
 
 [AprilTag](https://github.com/AprilRobotics/apriltag)
 
-And libv4l2 
+And [libv4l](https://github.com/philips/libv4l) 
 
 Quick overview
 
