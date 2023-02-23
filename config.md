@@ -10,7 +10,7 @@ The location of the config file is determined in main.c
 
 The default location for this config file is 
 ```
-/etc/cam_cfg/cam.camcfg
+~/.config/NACV/cam.camcfg
 ```
 
 ## Quick parts of the config file
