@@ -3,6 +3,7 @@ This code was written in C with video4l2, apriltag, and libv4l. This wiki docume
 
 ## Other Pages
 * Important Guides
+    * [Quick Start](https://github.com/bogogion/NACV/wiki/quick-start)
     * [Install Guide](https://github.com/bogogion/frc-2023-cv/wiki/install)
     * [Config Guide](https://github.com/bogogion/frc-2023-cv/wiki/config)
 * Code Overview
