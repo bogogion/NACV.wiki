@@ -32,7 +32,7 @@ Command:
 ## Installing libv4l2
 Go into `/lib/libv4l/` and run `make`. Then copy the shared objects from `libv4l2` and `libv4l2convert` into /usr/lib/
 
-**You may optionally download `v4l2-ctl` or `v4l-utils` to install the library **
+**You may optionally download `v4l2-ctl` or `v4l-utils` to install the library**
 
 # Compiling and Running the camera
 *Reminder, the code WILL NOT RUN without a camera plugged in. Without a camera you will get a bad file descriptor error*
