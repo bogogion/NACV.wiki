@@ -13,7 +13,7 @@ Project made with
 
 [AprilTag](https://github.com/AprilRobotics/apriltag)
 
-And [libv4l](https://github.com/philips/libv4l) 
+[libv4l](https://github.com/philips/libv4l) 
 
 Quick overview
 
@@ -34,6 +34,9 @@ Quick overview
 * Main
     * Mainloop
     * Handles detections returned from camera.c
+* Server
+    * Uses UDP
+    * Sends live data from Pi to RoboRIO
 * Robot Code
     * Ran on RoboRIO
     * Written in Java using WPIlib
