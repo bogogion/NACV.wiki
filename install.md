@@ -11,11 +11,11 @@ Clone the repo by running
 `git clone https://github.com/bogogion/nacv`
 
 ## Installing AprilTag
-Clone the AprilTag repo (further support and install instructions avaiable on the repo)
+Download the latest AprilTag release from their github
 
-`git clone https://github.com/AprilRobotics/apriltag`
+**Make sure you download the LATEST release, as the old version accessible by git clone have memory leak problems. This was recently fixed**
 
-Once inside the repository run
+Download the repository and unzip it. Once inside the repository run
 
 ```
 cmake -B build -DCMAKE_BUILD_TYPE=Release

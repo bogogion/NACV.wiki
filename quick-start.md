@@ -5,8 +5,7 @@
 *For more info, see* [*install*](https://github.com/bogogion/NACV/wiki/install)
 
 ### Install AprilTag
-
-`git clone https://github.com/AprilRobotics/apriltag`
+Download latest AprilTag release.
 
 Then run inside the repo
 
