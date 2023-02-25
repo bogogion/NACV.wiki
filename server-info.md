@@ -29,6 +29,8 @@ This is important in order to understand how this works
 - The next 4 bytes after that are angle, it's saved as a float
 
 ## Raspberry Pi / Non RoboRio setup
+Change the default ip address (under server/server_client.h under C_IP) to the ip address of the RoboRIO.
+
 By default port `5805` is not going to be open, to open it run
 
 ```
