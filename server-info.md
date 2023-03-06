@@ -33,21 +33,15 @@ Change the default ip address (under server/server_client.h under C_IP) to the i
 
 By default port `5805` is not going to be open, to open it run
 
-```
+```shell
 sudo iptables -A OUTPUT -p udp -m udp --dport 5805 -j ACCEPT
-sudo iptables-save
 ```
+> Note, this will NOT BE SAVED when you reboot, put this command in a startup script, traditionally on Raspberry Pi it is rc.local
 
 *Make sure port is type of UDP*
 
 ## Setup for testing
-For windows:
-- Open Firewall
-- Add port 5805 UDP for input
-
 For linux:
-
-*By default, iptables DOES NOT SAVE. Run* `sudo iptables-save` *to save it after reboot*
 
 ```
 sudo iptables -A INPUT -p udp -m udp --dport 5805 -j ACCEPT
