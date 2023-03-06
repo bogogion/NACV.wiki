@@ -33,7 +33,7 @@ Currently supported classes are:
 
 After the class you'll have your variable name, in this case that is `N_THREADS`. Shortly after you'll have the value.
 
-**Important note, the syntax is simple and case sensitive, if you are confused on what the syntax may be look at the example above or the example config in the repo**
+> **Important note, the syntax is simple and case sensitive, if you are confused on what the syntax may be look at the example above or the example config in the repo**
 
 ## Setting AprilTag settings
 As with the example above we use [Detector] for our class.
@@ -47,7 +47,7 @@ The currently supported values are:
 ## Setting User and Camera settings
 User and Camera settings will look very similar. The quick difference is that User settings are settings that are applied to the image once it is taken, for instance the brightness of the image or contrast. Camera settings affect hardware settings for the camera, such as exposure time or automatic settings.
 
-These settings will differ from camera to camera, on the pi there is many, however on other USB webcams there might be far less options.
+> These settings will differ from camera to camera, on the pi there is many, however on other USB webcams there might be far less options.
 
 ### Finding your setting ids
 In order to change the camera settings you must find the ids for each setting.
@@ -104,7 +104,7 @@ Example for Camera settings
 0x009a0901: 1;
 ```
 
-**Important note, ids between systems will be the same. Brightness id is the same between all cameras. The only differences between cameras will be in Camera controls.**
+> **Important note, ids between systems will be the same. Brightness id is the same between all cameras. The only differences between cameras will be in Camera controls.**
 
 ## Large example
 ```
