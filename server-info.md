@@ -7,7 +7,7 @@ FRC defines ports `5800-5810` as usable ports (ports may change, make sure to re
 By default NACV uses port 5805 to communicate
 
 ## Java Side setup
-There is a java code example inside the repo under `exp/`.
+There is a java code example inside the repo under `example/`.
 
 The basic idea is
 - Setup a UDP receiving socket for the defined port (5805)

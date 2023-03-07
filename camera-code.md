@@ -1,6 +1,4 @@
 # camera.h synopsis
-As per usual with C & C++ projects, the camera.h has declarations for functions and macros. camera.c has the actual code
-
 **Most info can be found on the v4l2 docs**
 
 [v4l2 docs](https://www.kernel.org/doc/html/v4.9/media/uapi/v4l/v4l2.html)
@@ -9,13 +7,18 @@ For extra device options and formats libv4l is used. A copy is included in the
 repo.
 
 ```c
+enum buf_types
+{MMAP,USERPTR};
+```
+Enum class for current memory type, changed by using either `-m` or `-u`
+
+```c
 struct buffer{
     void   *start;
     size_t length;
 };
 ```
 This is a buffer used to store data from the stream.
-(`*buffers` is used to create an array of buffers in C)
 
 ```c
 void xioctl(int fd, int request, void *arg)
@@ -28,6 +31,11 @@ Use this function instead of ioctl for all device calls when using libv4l.
 void init_mmap()
 ```
 Creates the memorymap. A memorymap maps the file (`/dev/video0`) into memory for quick i/o.
+
+```c
+void init_userp(unsigned int buffer_size)
+```
+Starts the userpointer buffer, buffer size is WIDTH * HEIGHT * 3
 
 ```c
 void set_cam_settings(int width, int height, int pformt)
