@@ -8,3 +8,4 @@
     * [Server Guide](https://github.com/bogogion/NACV/wiki/server-info)
 * Code Overview
     * [camera.h quick synopsis](https://github.com/bogogion/frc-2023-cv/wiki/camera-code) 
+    * [config.h](https://github.com/bogogion/NACV/wiki/config-code)
