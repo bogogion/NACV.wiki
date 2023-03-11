@@ -9,7 +9,7 @@ enum class_state{USER,CAMERA,DETECTOR}
 ```c
 void set_settings_from_config(char *pathname, apriltag_detector_t *td)
 ```
-
+| Param | Desc |
 | --- | --- |
 | Function | Read from config file and apply settings |
 | char *pathname | file path to config file |
