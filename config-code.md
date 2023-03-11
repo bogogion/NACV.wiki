@@ -11,10 +11,10 @@ void set_settings_from_config(char *pathname, apriltag_detector_t *td)
 ```
 *Read from config file and apply settings*
 
-*Params*
-
-* `char *pathname` file path to config file
-* `apriltag_detector_t *td` detector reference in order to change detector settings
+| Param | Desc |
+| --- | --- |
+| `char *pathname` | file path to config file |
+| `apriltag_detector_t *td` | detector reference in order to change detector settings
 
 ```c
 int set_apriltag_setting(apriltag_detector_t *td, char *setting_name, char *value)
