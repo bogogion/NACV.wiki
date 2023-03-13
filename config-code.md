@@ -4,7 +4,15 @@
 ```c
 enum class_state{USER,CAMERA,DETECTOR}
 ```
+
 *Enum list for current config class*
+
+| Enum | Desc |
+| --- | --- |
+| Use | Used for setting the controls, they are usually the corresponding class in the config |
+| USER | User class controls |
+| CAMERA | Camera class controls |
+| DETECTOR | Detector settings |
 
 ```c
 void set_settings_from_config(char *pathname, apriltag_detector_t *td)
