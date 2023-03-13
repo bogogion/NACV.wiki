@@ -9,7 +9,6 @@ enum class_state{USER,CAMERA,DETECTOR}
 
 | Enum | Desc |
 | --- | --- |
-| Use | Used for setting the controls, they are usually the corresponding class in the config |
 | USER | User class controls |
 | CAMERA | Camera class controls |
 | DETECTOR | Detector settings |
