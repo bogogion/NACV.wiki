@@ -12,11 +12,7 @@ void set_settings_from_config(char *pathname, apriltag_detector_t *td)
 | Param | Desc |
 | --- | --- |
 | Function | Read from config file and apply settings |
-| 
-```c
-char *pathname
-``` 
-| file path to config file |
+| `char *pathname`| file path to config file |
 | `apriltag_detector_t *td` | detector reference in order to change detector settings
 
 ```c
