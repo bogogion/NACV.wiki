@@ -1,5 +1,6 @@
-<h1 align="center">FRC 3824 2023 Computer Vision module</h1>
-> This code was written in C with video4l2, apriltag, and libv4l. This wiki documents the entirety of the project.
+<h1 align="center">NACV Wiki</h1>
+
+This project was written in C with the help of V4L2 (Video For Linux 2), AprilTag 3.0, and libv4l.
 
 ## Other Pages
 * Important Guides
