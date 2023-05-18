@@ -6,9 +6,9 @@ and libv4l2 for 32 bit.)
 # Manual Install
 
 ## Installing AprilTag
-Download the latest AprilTag release from their github
+Download the latest AprilTag *release* from their github
 
-**Make sure you download the LATEST release, as the old version accessible by git clone have memory leak problems. This was recently fixed**
+**Make sure you download the LATEST release, as the old version accessible by git clone has memory leak problems. This was recently fixed**
 
 Download the repository and unzip it. Once inside the AprilTag repository run
 
